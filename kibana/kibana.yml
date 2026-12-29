@@ -1,0 +1,13 @@
+server.name: kibana
+server.host: "0.0.0.0"
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+
+# Disable monitoring & telemetry to minimize disk and RAM usage locally
+monitoring.ui.container.elasticsearch.enabled: false
+telemetry.optIn: false
+telemetry.enabled: false
+
+# Required encryption keys (32+ chars) so Kibana Alerting Rules work cleanly
+xpack.encryptedSavedObjects.encryptionKey: "zetavoin-elk-local-saved-objects-encryption-key-2026"
+xpack.reporting.encryptionKey: "zetavoin-elk-local-reporting-encryption-key-2026"
+xpack.security.encryptionKey: "zetavoin-elk-local-security-encryption-key-2026"

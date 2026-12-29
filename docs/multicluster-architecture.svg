@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 840" width="1400" height="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <filter id="card" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="840" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1400" height="72" rx="14" fill="#0f172a"/>
+  <rect x="0" y="54" width="1400" height="18" fill="#0f172a"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#ffffff">Enterprise Multi-Cluster ELK Technical Architecture</text>
+  <text x="36" y="56" font-size="12.5" fill="#94a3b8">Multiple Log Sources  •  High-Availability Buffering &amp; Processing  •  Multi-Cluster Storage (CCR / CCS / ILM)  •  Multi-User RBAC &amp; SSO</text>
+  <rect x="1180" y="20" width="184" height="32" rx="16" fill="#1e293b" stroke="#334155"/>
+  <text x="1272" y="40" text-anchor="middle" font-size="11" font-weight="600" fill="#38bdf8">TLS 1.3 + mTLS End-to-End</text>
+
+  <!-- Column Backgrounds -->
+  <!-- Col 1: Log Sources -->
+  <rect x="24" y="92" width="194" height="538" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="121" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" letter-spacing="0.6">1. LOG SOURCES</text>
+
+  <!-- Col 2: Collection -->
+  <rect x="242" y="92" width="166" height="538" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="325" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af" letter-spacing="0.6">2. COLLECTION</text>
+
+  <!-- Col 3: Buffer & ETL -->
+  <rect x="432" y="92" width="222" height="538" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="543" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e" letter-spacing="0.6">3. BUFFER &amp; ETL (HA)</text>
+
+  <!-- Col 4: Multi-Cluster ES -->
+  <rect x="678" y="92" width="388" height="538" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="872" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59" letter-spacing="0.6">4. MULTI-CLUSTER ELASTICSEARCH</text>
+
+  <!-- Col 5: UI & Alerting -->
+  <rect x="1090" y="92" width="286" height="538" rx="10" fill="#fdf2f8" stroke="#fbcfe8" stroke-width="1"/>
+  <text x="1233" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9d174d" letter-spacing="0.6">5. KIBANA, ALERTS &amp; USERS</text>
+
+  <!-- ===== COL 1: LOG SOURCES ===== -->
+  <g filter="url(#card)">
+    <rect x="38" y="136" width="166" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="121" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Linux / Windows Servers</text>
+    <text x="121" y="177" text-anchor="middle" font-size="10" fill="#475569">SSH auth.log, syslog</text>
+    <text x="121" y="192" text-anchor="middle" font-size="10" fill="#475569">Windows Event Logs</text>
+
+    <rect x="38" y="226" width="166" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="121" y="250" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Web &amp; App Servers</text>
+    <text x="121" y="267" text-anchor="middle" font-size="10" fill="#475569">Nginx / Apache Access</text>
+    <text x="121" y="282" text-anchor="middle" font-size="10" fill="#475569">REST APIs &amp; Microservices</text>
+
+    <rect x="38" y="316" width="166" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="121" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Firewalls &amp; Network</text>
+    <text x="121" y="357" text-anchor="middle" font-size="10" fill="#475569">IDS/IPS, VPN, WAF</text>
+    <text x="121" y="372" text-anchor="middle" font-size="10" fill="#475569">NetFlow / Syslog UDP/TLS</text>
+
+    <rect x="38" y="406" width="166" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="121" y="430" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Cloud &amp; Kubernetes</text>
+    <text x="121" y="447" text-anchor="middle" font-size="10" fill="#475569">AWS CloudTrail / VPC Flow</text>
+    <text x="121" y="462" text-anchor="middle" font-size="10" fill="#475569">K8s Pod &amp; Audit Logs</text>
+
+    <rect x="38" y="496" width="166" height="72" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="121" y="520" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Databases &amp; Identity</text>
+    <text x="121" y="537" text-anchor="middle" font-size="10" fill="#475569">PostgreSQL / MySQL Audit</text>
+    <text x="121" y="552" text-anchor="middle" font-size="10" fill="#475569">Active Directory / SSO Logs</text>
+  </g>
+  <text x="121" y="604" text-anchor="middle" font-size="10" fill="#64748b">10,000+ events/sec across</text>
+  <text x="121" y="618" text-anchor="middle" font-size="10" fill="#64748b">multi-region environments</text>
+
+  <!-- ===== COL 2: COLLECTION ===== -->
+  <g filter="url(#card)">
+    <rect x="256" y="156" width="138" height="106" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="256" y="156" width="138" height="24" rx="8" fill="#2563eb"/>
+    <rect x="256" y="170" width="138" height="10" fill="#2563eb"/>
+    <text x="325" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Lightweight Shippers</text>
+    <text x="325" y="200" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Filebeat / Winlogbeat</text>
+    <text x="325" y="216" text-anchor="middle" font-size="10" fill="#475569">Elastic Agent (Fleet)</text>
+    <text x="325" y="232" text-anchor="middle" font-size="9.5" fill="#64748b">Low CPU • mTLS • Backoff</text>
+
+    <rect x="256" y="294" width="138" height="74" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="325" y="320" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Cloud Collectors</text>
+    <text x="325" y="337" text-anchor="middle" font-size="9.5" fill="#475569">Functionbeat / S3 SQS</text>
+    <text x="325" y="352" text-anchor="middle" font-size="9.5" fill="#475569">Syslog-ng Receivers</text>
+
+    <rect x="256" y="408" width="138" height="88" rx="8" fill="#1d4ed8"/>
+    <text x="325" y="438" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Ingress Load Balancer</text>
+    <text x="325" y="456" text-anchor="middle" font-size="9.5" fill="#dbeafe">HAProxy / AWS NLB</text>
+    <text x="325" y="472" text-anchor="middle" font-size="9.5" fill="#dbeafe">Active Health Checks</text>
+    <text x="325" y="486" text-anchor="middle" font-size="9" fill="#bfdbfe">Failover Across AZs</text>
+  </g>
+  <text x="325" y="544" text-anchor="middle" font-size="10" font-weight="600" fill="#1e40af">Zero Data Loss</text>
+  <text x="325" y="560" text-anchor="middle" font-size="9.5" fill="#475569">Local spooling &amp; retry</text>
+  <text x="325" y="574" text-anchor="middle" font-size="9.5" fill="#475569">during network blips</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="204" y1="172" x2="254" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="204" y1="262" x2="254" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="204" y1="352" x2="254" y2="332" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="204" y1="442" x2="254" y2="345" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="204" y1="532" x2="254" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="325" y1="262" x2="325" y2="292" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="325" y1="368" x2="325" y2="406" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+
+  <!-- ===== COL 3: BUFFER & ETL ===== -->
+  <g filter="url(#card)">
+    <rect x="448" y="144" width="190" height="140" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="448" y="144" width="190" height="26" rx="8" fill="#b45309"/>
+    <rect x="448" y="158" width="190" height="12" fill="#b45309"/>
+    <text x="543" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Apache Kafka Cluster (3+ Brokers)</text>
+    <text x="543" y="190" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Durable Message Buffer</text>
+    <rect x="462" y="200" width="162" height="22" rx="4" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="543" y="215" text-anchor="middle" font-size="9.5" fill="#92400e">Topic: security-events (RF=3)</text>
+    <rect x="462" y="226" width="162" height="22" rx="4" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="543" y="241" text-anchor="middle" font-size="9.5" fill="#92400e">Topic: app-audit-logs (RF=3)</text>
+    <text x="543" y="268" text-anchor="middle" font-size="9.5" fill="#64748b">Absorbs DDoS / burst spikes</text>
+
+    <rect x="448" y="328" width="190" height="170" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="448" y="328" width="190" height="26" rx="8" fill="#d97706"/>
+    <rect x="448" y="342" width="190" height="12" fill="#d97706"/>
+    <text x="543" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Scaled Logstash Cluster (N Nodes)</text>
+    <text x="543" y="376" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Consumer Group Processing</text>
+    <text x="543" y="395" text-anchor="middle" font-size="9.8" fill="#475569">• Grok / Dissect / JSON parsing</text>
+    <text x="543" y="411" text-anchor="middle" font-size="9.8" fill="#475569">• GeoIP &amp; Threat Intel enrichment</text>
+    <text x="543" y="427" text-anchor="middle" font-size="9.8" fill="#475569">• PII masking &amp; ECS normalization</text>
+    <text x="543" y="443" text-anchor="middle" font-size="9.8" fill="#475569">• Route by index / cluster target</text>
+    <text x="543" y="463" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">Persistent Queues (PQ) Enabled</text>
+    <text x="543" y="481" text-anchor="middle" font-size="9.5" fill="#64748b">Auto-scales on Kafka lag</text>
+
+    <!-- Dead Letter Queue -->
+    <rect x="448" y="532" width="190" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+    <text x="543" y="556" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Dead-Letter Queue (DLQ)</text>
+    <text x="543" y="573" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Unparsed / _grokparsefailure logs</text>
+    <text x="543" y="586" text-anchor="middle" font-size="9" fill="#991b1b">Quarantined for parser review</text>
+  </g>
+
+  <!-- Arrow LB -> Kafka -> Logstash -> DLQ -->
+  <path d="M 394 452 L 420 452 L 420 214 L 446 214" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="543" y1="284" x2="543" y2="326" stroke="#d97706" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="580" y="309" font-size="9.2" fill="#92400e">Pull / Consume</text>
+  <line x1="543" y1="498" x2="543" y2="530" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- ===== COL 4: MULTI-CLUSTER ELASTICSEARCH ===== -->
+  <!-- Cluster A: Security -->
+  <g filter="url(#card)">
+    <rect x="694" y="138" width="356" height="148" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+    <rect x="694" y="138" width="356" height="28" rx="10" fill="#0f766e"/>
+    <rect x="694" y="154" width="356" height="12" fill="#0f766e"/>
+    <text x="710" y="157" font-size="11.5" font-weight="700" fill="#ffffff">Cluster A — Security &amp; SIEM (Primary, Region 1)</text>
+    <rect x="708" y="176" width="98" height="58" rx="6" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="757" y="196" text-anchor="middle" font-size="9.8" font-weight="700" fill="#134e4a">3× Master Nodes</text>
+    <text x="757" y="211" text-anchor="middle" font-size="8.8" fill="#0f766e">Quorum &amp; Cluster</text>
+    <text x="757" y="223" text-anchor="middle" font-size="8.8" fill="#0f766e">State (No Data)</text>
+    <rect x="814" y="176" width="110" height="58" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+    <text x="869" y="196" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350f">Hot Tier (NVMe)</text>
+    <text x="869" y="211" text-anchor="middle" font-size="8.8" fill="#92400e">0–7 days (Fast)</text>
+    <text x="869" y="223" text-anchor="middle" font-size="8.8" fill="#92400e">Ingest + Search</text>
+    <rect x="932" y="176" width="104" height="58" rx="6" fill="#e0f2fe" stroke="#38bdf8"/>
+    <text x="984" y="196" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0c4a6e">Warm / Cold</text>
+    <text x="984" y="211" text-anchor="middle" font-size="8.8" fill="#0369a1">8–90 days (HDD)</text>
+    <text x="984" y="223" text-anchor="middle" font-size="8.8" fill="#0369a1">Read-Optimized</text>
+    <text x="872" y="256" text-anchor="middle" font-size="9.5" fill="#475569">Coordinating nodes + Shards (1 Primary, 1 Replica across AZs)</text>
+    <text x="872" y="272" text-anchor="middle" font-size="9.2" font-weight="600" fill="#0f766e">ILM Policy: Hot → Warm → Cold → Snapshot</text>
+  </g>
+
+  <!-- Cluster B: App & Audit -->
+  <g filter="url(#card)">
+    <rect x="694" y="306" width="356" height="132" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="694" y="306" width="356" height="28" rx="10" fill="#0369a1"/>
+    <rect x="694" y="322" width="356" height="12" fill="#0369a1"/>
+    <text x="710" y="325" font-size="11.5" font-weight="700" fill="#ffffff">Cluster B — Application &amp; Audit Logs (Region 1)</text>
+    <rect x="708" y="344" width="98" height="54" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="757" y="364" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0c4a6e">3× Master Nodes</text>
+    <text x="757" y="379" text-anchor="middle" font-size="8.8" fill="#0369a1">Workload Isolation</text>
+    <rect x="814" y="344" width="110" height="54" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+    <text x="869" y="364" text-anchor="middle" font-size="9.8" font-weight="700" fill="#78350f">Hot Tier (SSD)</text>
+    <text x="869" y="379" text-anchor="middle" font-size="8.8" fill="#92400e">0–14 days</text>
+    <rect x="932" y="344" width="104" height="54" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="984" y="364" text-anchor="middle" font-size="9.8" font-weight="700" fill="#334155">Warm Tier</text>
+    <text x="984" y="379" text-anchor="middle" font-size="8.8" fill="#475569">15–60 days</text>
+    <text x="872" y="420" text-anchor="middle" font-size="9.3" fill="#475569">Isolates heavy app logs so noisy deploys never impact SIEM alerting</text>
+  </g>
+
+  <!-- Cluster C: DR / Compliance -->
+  <g filter="url(#card)">
+    <rect x="694" y="468" width="356" height="140" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="694" y="468" width="356" height="28" rx="10" fill="#6d28d9"/>
+    <rect x="694" y="484" width="356" height="12" fill="#6d28d9"/>
+    <text x="872" y="487" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Cluster C — DR, Analytics &amp; Compliance (Region 2)</text>
+    <rect x="708" y="508" width="154" height="56" rx="6" fill="#ede9fe" stroke="#c4b5fd"/>
+    <text x="785" y="529" text-anchor="middle" font-size="9.8" font-weight="700" fill="#4c1d95">CCR Follower Indices</text>
+    <text x="785" y="544" text-anchor="middle" font-size="8.8" fill="#6d28d9">Near real-time DR replica</text>
+    <text x="785" y="556" text-anchor="middle" font-size="8.8" fill="#6d28d9">RPO &lt; 1 min • Failover Ready</text>
+    <rect x="874" y="508" width="162" height="56" rx="6" fill="#f3e8ff" stroke="#d8b4fe"/>
+    <text x="955" y="529" text-anchor="middle" font-size="9.8" font-weight="700" fill="#581c87">Frozen + S3/GCS Archive</text>
+    <text x="955" y="544" text-anchor="middle" font-size="8.8" fill="#7e22ce">91 days – 7 years (Searchable</text>
+    <text x="955" y="556" text-anchor="middle" font-size="8.8" fill="#7e22ce">Snapshots for Audits)</text>
+    <text x="872" y="590" text-anchor="middle" font-size="9.3" font-weight="600" fill="#5b21b6">Cross-Cluster Replication (CCR) &amp; Automated Backups</text>
+  </g>
+
+  <!-- Logstash -> Clusters A & B -->
+  <path d="M 638 386 L 664 386 L 664 212 L 692 212" fill="none" stroke="#0f766e" stroke-width="1.9" marker-end="url(#arr)"/>
+  <path d="M 638 416 L 664 416 L 664 374 L 692 374" fill="none" stroke="#0369a1" stroke-width="1.9" marker-end="url(#arr)"/>
+
+  <!-- CCR Arrows A/B -> C -->
+  <path d="M 1050 250 L 1068 250 L 1068 536 L 1052 536" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arrPurple)"/>
+  <path d="M 1050 400 L 1062 400 L 1062 522 L 1052 522" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arrPurple)"/>
+  <rect x="1032" y="424" width="46" height="18" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
+  <text x="1055" y="436" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b21b6">CCR</text>
+
+  <!-- ===== COL 5: KIBANA, ALERTING & USERS ===== -->
+  <g filter="url(#card)">
+    <!-- Kibana HA -->
+    <rect x="1108" y="138" width="250" height="104" rx="8" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+    <rect x="1108" y="138" width="250" height="26" rx="8" fill="#be185d"/>
+    <rect x="1108" y="152" width="250" height="12" fill="#be185d"/>
+    <text x="1233" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">HA Kibana Cluster (2+ Instances)</text>
+    <text x="1233" y="182" text-anchor="middle" font-size="10" font-weight="600" fill="#0f172a">Behind HTTPS Load Balancer</text>
+    <text x="1233" y="199" text-anchor="middle" font-size="9.5" fill="#475569">Cross-Cluster Search (CCS)</text>
+    <text x="1233" y="214" text-anchor="middle" font-size="9.5" fill="#475569">Unified Spaces per Team</text>
+    <text x="1233" y="229" text-anchor="middle" font-size="9" fill="#9d174d">Single pane across Clusters A, B, C</text>
+
+    <!-- Alerting Engine -->
+    <rect x="1108" y="266" width="250" height="108" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.4"/>
+    <text x="1233" y="288" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">Alerting &amp; SOAR Integrations</text>
+    <rect x="1122" y="298" width="104" height="26" rx="5" fill="#ffe4e6"/>
+    <text x="1174" y="315" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9f1239">Slack / Teams</text>
+    <rect x="1240" y="298" width="104" height="26" rx="5" fill="#ffe4e6"/>
+    <text x="1292" y="315" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9f1239">Email (SMTP)</text>
+    <rect x="1122" y="332" width="104" height="26" rx="5" fill="#ffe4e6"/>
+    <text x="1174" y="349" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9f1239">PagerDuty</text>
+    <rect x="1240" y="332" width="104" height="26" rx="5" fill="#ffe4e6"/>
+    <text x="1292" y="349" text-anchor="middle" font-size="9.5" font-weight="600" fill="#9f1239">Jira / Webhook</text>
+
+    <!-- User Groups (RBAC) -->
+    <rect x="1108" y="400" width="250" height="208" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <rect x="1108" y="400" width="250" height="26" rx="8" fill="#334155"/>
+    <rect x="1108" y="414" width="250" height="12" fill="#334155"/>
+    <text x="1233" y="418" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Multi-User Access (RBAC Spaces)</text>
+
+    <rect x="1122" y="438" width="222" height="34" rx="5" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="1132" y="453" font-size="10" font-weight="700" fill="#0f766e">SOC Analysts</text>
+    <text x="1132" y="465" font-size="8.8" fill="#475569">Cluster A • Alerts, Dashboards, Threat Hunt</text>
+
+    <rect x="1122" y="479" width="222" height="34" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="1132" y="494" font-size="10" font-weight="700" fill="#1d4ed8">Developers / SRE</text>
+    <text x="1132" y="506" font-size="8.8" fill="#475569">Cluster B • Own Service Logs Only (DLS)</text>
+
+    <rect x="1122" y="520" width="222" height="34" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="1132" y="535" font-size="10" font-weight="700" fill="#6d28d9">Compliance / Auditors</text>
+    <text x="1132" y="547" font-size="8.8" fill="#475569">Cluster C • Read-Only Frozen Archives</text>
+
+    <rect x="1122" y="561" width="222" height="34" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="1132" y="576" font-size="10" font-weight="700" fill="#0f172a">Platform Admins</text>
+    <text x="1132" y="588" font-size="8.8" fill="#475569">All Clusters • ILM, RBAC, Health, Upgrades</text>
+  </g>
+
+  <!-- CCS Arrows ES -> Kibana -->
+  <path d="M 1050 184 L 1106 184" fill="none" stroke="#be185d" stroke-width="1.9" marker-end="url(#arr)"/>
+  <path d="M 1050 340 L 1080 340 L 1080 202 L 1106 202" fill="none" stroke="#be185d" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 1050 562 L 1084 562 L 1084 218 L 1106 218" fill="none" stroke="#be185d" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <rect x="1062" y="169" width="38" height="16" rx="4" fill="#fce7f3" stroke="#f472b6"/>
+  <text x="1081" y="180" text-anchor="middle" font-size="8.2" font-weight="700" fill="#9d174d">CCS</text>
+
+  <!-- Kibana -> Alerting & Users -->
+  <line x1="1233" y1="242" x2="1233" y2="264" stroke="#e11d48" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="1233" y1="374" x2="1233" y2="398" stroke="#475569" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+
+  <!-- ===== BOTTOM GOVERNANCE / SECURITY / OBSERVABILITY BAR ===== -->
+  <rect x="24" y="650" width="1352" height="164" rx="10" fill="#0f172a"/>
+  <text x="48" y="678" font-size="12" font-weight="700" fill="#38bdf8" letter-spacing="0.6">CROSS-CUTTING SECURITY, GOVERNANCE &amp; OBSERVABILITY PLANE</text>
+
+  <!-- Card 1 -->
+  <rect x="48" y="694" width="308" height="100" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="66" y="718" font-size="11.5" font-weight="700" fill="#ffffff">Identity, SSO &amp; Access Control</text>
+  <text x="66" y="738" font-size="10" fill="#cbd5e1">• SAML 2.0 / OIDC / LDAP + MFA (Okta / AD)</text>
+  <text x="66" y="756" font-size="10" fill="#cbd5e1">• Index, Document (DLS) &amp; Field-Level Security</text>
+  <text x="66" y="774" font-size="10" fill="#cbd5e1">• Full audit trail of user queries &amp; changes</text>
+
+  <!-- Card 2 -->
+  <rect x="376" y="694" width="308" height="100" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="394" y="718" font-size="11.5" font-weight="700" fill="#ffffff">Encryption &amp; Network Isolation</text>
+  <text x="394" y="738" font-size="10" fill="#cbd5e1">• mTLS between Beats, Kafka, Logstash, ES</text>
+  <text x="394" y="756" font-size="10" fill="#cbd5e1">• Encryption at rest (AES-256 / KMS keys)</text>
+  <text x="394" y="774" font-size="10" fill="#cbd5e1">• Private VPC subnets + Secret Manager</text>
+
+  <!-- Card 3 -->
+  <rect x="704" y="694" width="308" height="100" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="722" y="718" font-size="11.5" font-weight="700" fill="#ffffff">High Availability &amp; Disaster Recovery</text>
+  <text x="722" y="738" font-size="10" fill="#cbd5e1">• 3-AZ deployment avoids split-brain quorum</text>
+  <text x="722" y="756" font-size="10" fill="#cbd5e1">• Cross-Cluster Replication (RPO &lt; 1 min)</text>
+  <text x="722" y="774" font-size="10" fill="#cbd5e1">• Automated daily S3/GCS snapshots (7 yr)</text>
+
+  <!-- Card 4 -->
+  <rect x="1032" y="694" width="320" height="100" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="1050" y="718" font-size="11.5" font-weight="700" fill="#ffffff">Monitoring the ELK Stack Itself</text>
+  <text x="1050" y="738" font-size="10" fill="#cbd5e1">• Dedicated Monitoring Cluster (Stack Metrics)</text>
+  <text x="1050" y="756" font-size="10" fill="#cbd5e1">• Tracks JVM heap, GC, disk watermark, lag</text>
+  <text x="1050" y="774" font-size="10" fill="#cbd5e1">• Auto-alerts on Kafka lag or red shards</text>
+</svg>

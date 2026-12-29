@@ -1,0 +1,29 @@
+{
+  "index_patterns": ["security-auth-logs*"],
+  "priority": 500,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp":      { "type": "date" },
+        "host_name":       { "type": "keyword" },
+        "service":         { "type": "keyword" },
+        "pid":             { "type": "integer" },
+        "event_type":      { "type": "keyword" },
+        "event_outcome":   { "type": "keyword" },
+        "is_invalid_user": { "type": "boolean" },
+        "auth_method":     { "type": "keyword" },
+        "username":        { "type": "keyword" },
+        "source_ip":       { "type": "ip" },
+        "source_port":     { "type": "integer" },
+        "protocol":        { "type": "keyword" },
+        "ssh_message":     { "type": "text" },
+        "message":         { "type": "text" },
+        "tags":            { "type": "keyword" }
+      }
+    }
+  }
+}

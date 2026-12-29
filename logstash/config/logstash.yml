@@ -1,0 +1,5 @@
+http.host: "0.0.0.0"
+pipeline.workers: 2
+pipeline.batch.size: 125
+xpack.monitoring.enabled: false
+log.level: info
