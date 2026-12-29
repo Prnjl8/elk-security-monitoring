@@ -76,8 +76,8 @@ def ensure_alert_rule(connector_id: str) -> str:
                 call("DELETE", f"/api/alerting/rule/{r['id']}")
 
     payload = {
-        "name": "SSH Brute-Force Alert (>= 5 Failed Logins in 5m)",
-        "tags": ["security", "ssh", "brute-force", "zetavoin"],
+        "name": "SSH Brute-Force Alert (>= 5 Failed Logins in 5m per IP)",
+        "tags": ["security", "ssh", "brute-force"],
         "rule_type_id": ".es-query",
         "consumer": "alerts",
         "schedule": {"interval": "1m"},
@@ -95,6 +95,10 @@ def ensure_alert_rule(connector_id: str) -> str:
                 }
             ),
             "size": 5,
+            "aggType": "count",
+            "groupBy": "top",
+            "termField": "source_ip",
+            "termSize": 5,
             "threshold": [4],
             "thresholdComparator": ">",
             "timeWindowSize": 5,
@@ -107,8 +111,9 @@ def ensure_alert_rule(connector_id: str) -> str:
                 "params": {
                     "level": "warn",
                     "message": (
-                        "[ALERT] {{rule.name}} | Failed Attempts (5m): {{context.value}} | "
-                        "Threshold: >= 5 | Window: {{context.date}}"
+                        "[ALERT] {{rule.name}} | Source IP: {{alert.id}} | "
+                        "Failed Attempts (5m): {{context.value}} | "
+                        "Conditions: {{context.conditions}} | Time: {{context.date}}"
                     ),
                 },
             }
